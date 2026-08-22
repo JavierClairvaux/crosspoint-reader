@@ -6,7 +6,7 @@
 
 /**
  * Edit screen for a single OPDS server.
- * Shows Name, URL, Username, Password fields and a Delete option.
+ * Shows Name, URL, Username, Password, Paired Wi-Fi Network fields and a Delete option.
  * Used for both adding new servers and editing existing ones.
  */
 class OpdsSettingsActivity final : public Activity {
@@ -33,5 +33,6 @@ class OpdsSettingsActivity final : public Activity {
 
   int getMenuItemCount() const;
   void handleSelection();
+  void cyclePairedWifi();
   bool saveServer();
 };

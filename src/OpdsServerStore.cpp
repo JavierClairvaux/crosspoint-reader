@@ -13,6 +13,7 @@ void OpdsServerStore::toJson(JsonDocument& doc) const {
     obj["name"] = server.name;
     obj["url"] = server.url;
     obj["username"] = server.username;
+    obj["wifiSsid"] = server.wifiSsid;
     obj["password_obf"] = obfuscation::obfuscateToBase64(server.password);
   }
 }
@@ -31,6 +32,7 @@ bool OpdsServerStore::fromJson(JsonVariantConst doc) {
     server.name = obj["name"] | "";
     server.url = obj["url"] | "";
     server.username = obj["username"] | "";
+    server.wifiSsid = obj["wifiSsid"] | "";
     server.password = extractPassword(obj, needsResave);
     servers.push_back(std::move(server));
   }

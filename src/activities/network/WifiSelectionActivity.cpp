@@ -57,6 +57,13 @@ void WifiSelectionActivity::onEnter() {
   // network first for speed, then scan and try any visible saved networks by
   // signal strength. The user can interrupt this and show the scan result.
   if (allowAutoConnect && !WIFI_STORE.getCredentials().empty()) {
+    if (!preferredSsid.empty()) {
+      const auto* cred = WIFI_STORE.findCredential(preferredSsid);
+      if (cred && tryAutoConnectCredential(*cred)) {
+        return;
+      }
+    }
+
     const std::string lastSsid = WIFI_STORE.getLastConnectedSsid();
     if (!lastSsid.empty()) {
       const auto* cred = WIFI_STORE.findCredential(lastSsid);

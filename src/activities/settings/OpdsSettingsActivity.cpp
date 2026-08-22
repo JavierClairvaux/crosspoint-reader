@@ -4,18 +4,20 @@
 #include <I18n.h>
 #include <Logging.h>
 
+#include <algorithm>
 #include <cstring>
 
 #include "MappedInputManager.h"
 #include "OpdsServerStore.h"
+#include "WifiCredentialStore.h"
 #include "activities/util/KeyboardEntryActivity.h"
 #include "components/UITheme.h"
 #include "fontIds.h"
 
 namespace {
-// Editable fields: Name, URL, Username, Password.
+// Editable fields: Name, URL, Username, Password, Paired Wi-Fi Network.
 // Existing servers also show a Delete option (BASE_ITEMS + 1).
-constexpr int BASE_ITEMS = 4;
+constexpr int BASE_ITEMS = 5;
 }  // namespace
 
 int OpdsSettingsActivity::getMenuItemCount() const {
@@ -28,6 +30,13 @@ void OpdsSettingsActivity::onEnter() {
   selectedIndex = 0;
   isNewServer = (serverIndex < 0);
   showSaveError = false;
+
+  // Saved networks back the Paired Wi-Fi Network field - SD card operations
+  // need lock as we use SPI for both
+  {
+    RenderLock lock(*this);
+    WIFI_STORE.loadFromFile();
+  }
 
   if (!isNewServer) {
     // Edit flow: copy the selected server into local editable state.
@@ -113,6 +122,27 @@ bool OpdsSettingsActivity::saveServer() {
   return success;
 }
 
+void OpdsSettingsActivity::cyclePairedWifi() {
+  const auto& credentials = WIFI_STORE.getCredentials();
+  if (credentials.empty()) {
+    return;
+  }
+
+  // Cycle order: None -> each saved network in list order -> None
+  size_t next = 0;
+  if (!editServer.wifiSsid.empty()) {
+    const auto it = std::find_if(credentials.begin(), credentials.end(),
+                                 [this](const WifiCredential& cred) { return cred.ssid == editServer.wifiSsid; });
+    if (it != credentials.end()) {
+      next = static_cast<size_t>(it - credentials.begin()) + 1;
+    }
+  }
+
+  editServer.wifiSsid = next >= credentials.size() ? "" : credentials[next].ssid;
+  saveServer();
+  requestUpdate();
+}
+
 void OpdsSettingsActivity::handleSelection() {
   // Each field edit is saved immediately so partially configured servers
   // survive navigation and power-loss scenarios.
@@ -169,7 +199,10 @@ void OpdsSettingsActivity::handleSelection() {
     startActivityForResult(std::make_unique<KeyboardEntryActivity>(renderer, mappedInput, tr(STR_PASSWORD),
                                                                    editServer.password, 63, InputType::Password),
                            handler);
-  } else if (selectedIndex == 4 && !isNewServer) {
+  } else if (selectedIndex == 4) {
+    // Paired Wi-Fi Network cycles in place instead of opening a subactivity.
+    cyclePairedWifi();
+  } else if (selectedIndex == 5 && !isNewServer) {
     // Delete flow is only available for existing servers.
     if (!OPDS_STORE.removeServer(static_cast<size_t>(serverIndex))) {
       LOG_ERR("OPS", "Failed to remove OPDS server at index %d", serverIndex);
@@ -199,7 +232,7 @@ void OpdsSettingsActivity::render(RenderLock&&) {
   const int menuItems = getMenuItemCount();
 
   const StrId fieldNames[] = {StrId::STR_SERVER_NAME, StrId::STR_OPDS_SERVER_URL, StrId::STR_USERNAME,
-                              StrId::STR_PASSWORD};
+                              StrId::STR_PASSWORD, StrId::STR_PAIRED_WIFI_NETWORK};
 
   GUI.drawList(
       renderer, Rect{0, contentTop, pageWidth, contentHeight}, menuItems, static_cast<int>(selectedIndex),
@@ -219,6 +252,8 @@ void OpdsSettingsActivity::render(RenderLock&&) {
           return editServer.username.empty() ? std::string(tr(STR_NOT_SET)) : editServer.username;
         } else if (index == 3) {
           return editServer.password.empty() ? std::string(tr(STR_NOT_SET)) : std::string("******");
+        } else if (index == 4) {
+          return editServer.wifiSsid.empty() ? std::string(tr(STR_NONE_OPT)) : editServer.wifiSsid;
         }
         return std::string("");
       },
