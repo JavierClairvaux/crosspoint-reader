@@ -162,11 +162,13 @@ struct BackNavCallback {
 };
 
 // Returns true if the back button was consumed (caller should return).
+// The goHome branch just runs the caller-supplied callback; all three readers pass
+// one that opens the Library, so the parameter name is historical.
 // Long press (>= GO_BACK_OR_HOME_MS):
 // - default: go to file browser
-// - with backShortToFileBrowser: go home
+// - with backShortToFileBrowser: run goHome
 // Short press (< GO_BACK_OR_HOME_MS):
-// - default: go home
+// - default: run goHome
 // - with backShortToFileBrowser: go to file browser.
 inline bool handleBackNavigation(const MappedInputManager& mappedInput, ActivityManager& activityManager,
                                  const char* filePath, BackNavCallback goHome) {

@@ -195,6 +195,9 @@ class BaseTheme {
                         const std::function<UIIcon(int index)>& rowIcon = nullptr,
                         const std::function<std::string(int index)>& rowValue = nullptr, bool highlightValue = false,
                         const std::function<bool(int index)>& rowDimmed = nullptr) const;
+  // Left-aligned "nothing here yet" block: bold title over a regular subtitle,
+  // vertically centred in rect. Same convention as LyraTheme::drawEmptyRecents.
+  virtual void drawEmptyState(const GfxRenderer& renderer, Rect rect, const char* title, const char* subtitle) const;
   virtual void drawHeader(const GfxRenderer& renderer, Rect rect, const char* title,
                           const char* subtitle = nullptr) const;
   virtual void drawSubHeader(const GfxRenderer& renderer, Rect rect, const char* label,

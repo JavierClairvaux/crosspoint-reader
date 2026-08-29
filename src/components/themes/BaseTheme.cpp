@@ -184,6 +184,18 @@ void BaseTheme::drawButtonHints(GfxRenderer& renderer, const char* btn1, const c
   renderer.setOrientation(orig_orientation);
 }
 
+void BaseTheme::drawEmptyState(const GfxRenderer& renderer, const Rect rect, const char* title,
+                               const char* subtitle) const {
+  if (title != nullptr) {
+    renderer.drawText(UI_12_FONT_ID, rect.x, rect.y + rect.height / 2 - renderer.getLineHeight(UI_12_FONT_ID) - 2,
+                      title, true, EpdFontFamily::BOLD);
+  }
+  if (subtitle != nullptr) {
+    const auto truncated = renderer.truncatedText(UI_10_FONT_ID, subtitle, rect.width);
+    renderer.drawText(UI_10_FONT_ID, rect.x, rect.y + rect.height / 2 + 2, truncated.c_str(), true);
+  }
+}
+
 void BaseTheme::drawSideButtonHints(const GfxRenderer& renderer, const char* topBtn, const char* bottomBtn) const {
   if (gpio.hasTouch()) {
     return;

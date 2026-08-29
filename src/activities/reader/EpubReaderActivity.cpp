@@ -563,8 +563,9 @@ void EpubReaderActivity::loop() {
     return;
   }
 
-  if (ReaderUtils::handleBackNavigation(mappedInput, activityManager, epub ? epub->getPath().c_str() : "",
-                                        {this, [](void* ctx) { static_cast<EpubReaderActivity*>(ctx)->onGoHome(); }})) {
+  if (ReaderUtils::handleBackNavigation(
+          mappedInput, activityManager, epub ? epub->getPath().c_str() : "",
+          {this, [](void* ctx) { static_cast<EpubReaderActivity*>(ctx)->onGoToLibrary(); }})) {
     return;
   }
 

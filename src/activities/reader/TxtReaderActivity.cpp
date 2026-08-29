@@ -60,8 +60,9 @@ void TxtReaderActivity::onExit() {
 }
 
 void TxtReaderActivity::loop() {
-  if (ReaderUtils::handleBackNavigation(mappedInput, activityManager, txt ? txt->getPath().c_str() : "",
-                                        {this, [](void* ctx) { static_cast<TxtReaderActivity*>(ctx)->onGoHome(); }})) {
+  if (ReaderUtils::handleBackNavigation(
+          mappedInput, activityManager, txt ? txt->getPath().c_str() : "",
+          {this, [](void* ctx) { static_cast<TxtReaderActivity*>(ctx)->onGoToLibrary(); }})) {
     return;
   }
 
