@@ -103,6 +103,9 @@ class ActivityManager {
 
   bool preventAutoSleep() const;
   bool isReaderActivity() const;
+  bool isHomeActivity() const;
+  // Current activity only (not the whole stack) — see Activity::ownsLongPressBack().
+  bool ownsLongPressBack() const;
   bool handleForcedRefresh();
   bool skipLoopDelay() const;
   ScreenshotInfo getScreenshotInfo() const;

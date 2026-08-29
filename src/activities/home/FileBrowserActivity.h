@@ -48,4 +48,7 @@ class FileBrowserActivity final : public Activity {
   void onExit() override;
   void loop() override;
   void render(RenderLock&&) override;
+  // Books mode already has its own long-press-Back handling (jump to root); PickFirmware
+  // mode doesn't, so let the global long-press-Back-to-Home shortcut apply there instead.
+  bool ownsLongPressBack() const override { return mode == Mode::Books; }
 };

@@ -272,6 +272,10 @@ bool ActivityManager::isReaderActivity() const {
          (currentActivity && currentActivity->isReaderActivity());
 }
 
+bool ActivityManager::isHomeActivity() const { return currentActivity && currentActivity->isHomeActivity(); }
+
+bool ActivityManager::ownsLongPressBack() const { return currentActivity && currentActivity->ownsLongPressBack(); }
+
 bool ActivityManager::handleForcedRefresh() { return currentActivity && currentActivity->handleForcedRefresh(); }
 
 bool ActivityManager::skipLoopDelay() const { return currentActivity && currentActivity->skipLoopDelay(); }
