@@ -3,7 +3,7 @@
  * name: iosevkaetoile_8_regular
  * size: 8
  * mode: 1-bit
- * Command used: fontconvert.py iosevkaetoile_8_regular 8 ../builtinFonts/source/IosevkaEtoile/IosevkaEtoile-Regular.ttf ../builtinFonts/source/NotoSansHebrew/NotoSansHebrew-Regular.ttf ../builtinFonts/source/NotoSansArabic/NotoSansArabic-Regular.ttf --additional-intervals 0x05D0,0x05EA --additional-intervals 0x060C,0x060C --additional-intervals 0x061B,0x061B --additional-intervals 0x061F,0x061F --additional-intervals 0x0621,0x0621 --additional-intervals 0x0640,0x0640 --additional-intervals 0x0660,0x0669 --additional-intervals 0x06BA,0x06BA --additional-intervals 0x06D4,0x06D4 --additional-intervals 0x06F0,0x06F9 --additional-intervals 0xFB56,0xFB59 --additional-intervals 0xFB66,0xFB69 --additional-intervals 0xFB7A,0xFB7D --additional-intervals 0xFB88,0xFB95 --additional-intervals 0xFB9E,0xFB9F --additional-intervals 0xFBA6,0xFBB1 --additional-intervals 0xFBFC,0xFBFF --additional-intervals 0xFE80,0xFEFC
+ * Command used: /home/javierc/Projects/x3/x3-tweaking/crosspoint-reader/.claude/worktrees/agent-a761e0cd186e5f18c/lib/EpdFont/scripts/fontconvert.py iosevkaetoile_8_regular 8 /home/javierc/Projects/x3/x3-tweaking/crosspoint-reader/.claude/worktrees/agent-a761e0cd186e5f18c/lib/EpdFont/builtinFonts/source/IosevkaEtoile/IosevkaEtoile-Regular.ttf /home/javierc/Projects/x3/x3-tweaking/crosspoint-reader/.claude/worktrees/agent-a761e0cd186e5f18c/lib/EpdFont/builtinFonts/source/NotoSansHebrew/NotoSansHebrew-Regular.ttf /home/javierc/Projects/x3/x3-tweaking/crosspoint-reader/.claude/worktrees/agent-a761e0cd186e5f18c/lib/EpdFont/builtinFonts/source/NotoSansArabic/NotoSansArabic-Regular.ttf --additional-intervals 0x05D0,0x05EA --additional-intervals 0x060C,0x060C --additional-intervals 0x061B,0x061B --additional-intervals 0x061F,0x061F --additional-intervals 0x0621,0x0621 --additional-intervals 0x0640,0x0640 --additional-intervals 0x0660,0x0669 --additional-intervals 0x06BA,0x06BA --additional-intervals 0x06D4,0x06D4 --additional-intervals 0x06F0,0x06F9 --additional-intervals 0xFB56,0xFB59 --additional-intervals 0xFB66,0xFB69 --additional-intervals 0xFB7A,0xFB7D --additional-intervals 0xFB88,0xFB95 --additional-intervals 0xFB9E,0xFB9F --additional-intervals 0xFBA6,0xFBB1 --additional-intervals 0xFBFC,0xFBFF --additional-intervals 0xFE80,0xFEFC
  */
 #pragma once
 #include "EpdFontData.h"
@@ -3246,98 +3246,56 @@ static const EpdUnicodeInterval iosevkaetoile_8_regularIntervals[] = {
     { 0xFFFD, 0xFFFD, 0x666 },
 };
 
-static const EpdKernClassEntry iosevkaetoile_8_regularKernLeftClasses[] = {
-    { 0x05D0, 1 }, // U+05D0
-    { 0x05D1, 2 }, // U+05D1
-    { 0x05D2, 3 }, // U+05D2
-    { 0x05D3, 4 }, // U+05D3
-    { 0x05D5, 5 }, // U+05D5
-    { 0x05D6, 6 }, // U+05D6
-    { 0x05D8, 7 }, // U+05D8
-    { 0x05D9, 8 }, // U+05D9
-    { 0x05DB, 9 }, // U+05DB
-    { 0x05DC, 10 }, // U+05DC
-    { 0x05DE, 11 }, // U+05DE
-    { 0x05E0, 12 }, // U+05E0
-    { 0x05E1, 13 }, // U+05E1
-    { 0x05E2, 14 }, // U+05E2
-    { 0x05E4, 15 }, // U+05E4
-    { 0x05E6, 16 }, // U+05E6
-    { 0x05E8, 17 }, // U+05E8
-    { 0x05E9, 18 }, // U+05E9
-    { 0x05EA, 19 }, // U+05EA
-    { 0xFB8C, 20 }, // U+FB8C
-    { 0xFEAD, 20 }, // U+FEAD
-    { 0xFEAE, 20 }, // U+FEAE
-    { 0xFEAF, 20 }, // U+FEAF
+static const uint16_t iosevkaetoile_8_regularKernLeftCodepoints[] = {
+    0x05D0, 0x05D1, 0x05D2, 0x05D3, 0x05D5, 0x05D6, 0x05D8, 0x05D9, 0x05DB, 0x05DC, 0x05DE, 0x05E0,
+    0x05E1, 0x05E2, 0x05E4, 0x05E6, 0x05E8, 0x05E9, 0x05EA, 0xFB8C, 0xFEAD, 0xFEAE, 0xFEAF,
 };
 
-static const EpdKernClassEntry iosevkaetoile_8_regularKernRightClasses[] = {
-    { 0x05D0, 1 }, // U+05D0
-    { 0x05D1, 2 }, // U+05D1
-    { 0x05D2, 3 }, // U+05D2
-    { 0x05D3, 4 }, // U+05D3
-    { 0x05D4, 5 }, // U+05D4
-    { 0x05D6, 6 }, // U+05D6
-    { 0x05D7, 7 }, // U+05D7
-    { 0x05D8, 8 }, // U+05D8
-    { 0x05D9, 9 }, // U+05D9
-    { 0x05DA, 10 }, // U+05DA
-    { 0x05DB, 11 }, // U+05DB
-    { 0x05DC, 12 }, // U+05DC
-    { 0x05DD, 13 }, // U+05DD
-    { 0x05DE, 14 }, // U+05DE
-    { 0x05E1, 15 }, // U+05E1
-    { 0x05E2, 16 }, // U+05E2
-    { 0x05E3, 17 }, // U+05E3
-    { 0x05E4, 18 }, // U+05E4
-    { 0x05E5, 19 }, // U+05E5
-    { 0x05E7, 20 }, // U+05E7
-    { 0x05E8, 21 }, // U+05E8
-    { 0x05E9, 22 }, // U+05E9
-    { 0x05EA, 23 }, // U+05EA
-    { 0xFB8E, 24 }, // U+FB8E
-    { 0xFBA6, 24 }, // U+FBA6
-    { 0xFBAA, 24 }, // U+FBAA
-    { 0xFE8D, 25 }, // U+FE8D
-    { 0xFEA3, 24 }, // U+FEA3
-    { 0xFEA9, 26 }, // U+FEA9
-    { 0xFEB1, 26 }, // U+FEB1
-    { 0xFEB3, 26 }, // U+FEB3
-    { 0xFEB9, 26 }, // U+FEB9
-    { 0xFEBB, 26 }, // U+FEBB
-    { 0xFEC1, 26 }, // U+FEC1
-    { 0xFEC3, 26 }, // U+FEC3
-    { 0xFECB, 25 }, // U+FECB
-    { 0xFEDB, 24 }, // U+FEDB
-    { 0xFEDF, 25 }, // U+FEDF
-    { 0xFEE1, 24 }, // U+FEE1
-    { 0xFEE3, 24 }, // U+FEE3
-    { 0xFEE9, 24 }, // U+FEE9
-    { 0xFEEB, 24 }, // U+FEEB
+static const uint8_t iosevkaetoile_8_regularKernLeftClassIds[] = {
+      1,   2,   3,   4,   5,   6,   7,   8,   9,  10,  11,  12,  13,  14,  15,  16,
+     17,  18,  19,  20,  20,  20,  20,
 };
 
-static const int8_t iosevkaetoile_8_regularKernMatrix[] = {
-       0,    0,    0,    0,    0,    0,    0,    0,   -5,    0,   -2,   -2,    0,    0,    0,    0,    0,   -5,    0,   -3,    0,   -5,    0,    0,    0,    0,
-       0,    0,    0,   -3,    0,    0,    0,    0,    0,   -5,    0,    0,    0,    0,   -9,    0,    0,   -9,    0,    0,   -7,    0,    0,    0,    0,    0,
-       0,    1,    0,    0,    0,    0,    0,   -5,   -9,    0,   -3,   -4,    0,   -6,    0,    0,    0,   -7,    0,    0,    0,    0,    0,    0,    0,    0,
-       0,  -11,    0,    0,   -5,    0,    0,   -5,    0,  -13,  -10,    0,   -7,   -3,   -9,    0,  -13,  -10,    0,    0,  -10,    0,    0,    0,    0,    0,
-       0,   -2,    0,    0,    0,    0,    0,   -4,    0,    0,    0,    0,   -3,    0,   -2,    0,    0,   -5,    0,    0,   -3,    0,    0,    0,    0,    0,
-       0,   -5,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
-       0,    0,    0,   -3,    0,    0,    0,   -5,    0,   -5,   -2,    0,    0,    0,    0,    0,   -3,   -6,   -5,   -5,   -3,    0,    0,    0,    0,    0,
-       0,  -17,    0,    0,   -5,    0,   -2,   -2,    0,    0,   -2,    0,   -8,   -2,   -2,    0,    0,   -6,    0,    0,   -5,    0,   -5,    0,    0,    0,
-       0,    0,    0,    0,    0,    0,    0,   -5,    0,    0,   -3,    0,    0,   -4,   -4,    0,   -7,   -7,    0,    0,    0,    0,    0,    0,    0,    0,
-       0,  -11,   -1,    0,    0,    0,    0,   -5,    0,   -8,   -7,    0,    0,    0,   -5,    0,  -10,   -4,    0,    0,    0,    5,   -2,    0,    0,    0,
-       0,    0,    0,    0,    0,    0,    0,    0,    0,    0,   -5,    0,   -3,   -5,   -6,    0,    0,   -7,    0,    0,    0,    0,    0,    0,    0,    0,
-       0,    0,    0,    0,    0,    0,    0,   -4,   -4,    0,   -7,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
-       0,    0,    0,    0,    0,    0,    0,   -1,    0,   -8,    0,   -1,    0,    0,   -1,    0,   -8,   -3,    0,    0,   -3,    0,    0,    0,    0,    0,
-       0,    0,    0,    0,    0,    0,    0,   -2,    0,    0,    0,    0,    0,    0,   -7,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
-       0,    0,    0,    0,    0,    0,    0,    0,    0,   -2,   -5,   -2,    0,    0,   -2,    0,   -7,   -1,    0,    0,    0,   -2,    0,    0,    0,    0,
-      -3,   -7,    0,   -5,    0,    0,    0,    0,   -5,    0,    0,    0,   -7,    0,   -9,    0,    0,   -7,    0,    0,    0,    0,    0,    0,    0,    0,
-       0,  -11,    0,    0,    0,    0,    0,   -5,    0,   -4,   -5,    0,    0,   -2,   -3,    0,   -8,   -3,    0,    0,   -5,    0,   -6,    0,    0,    0,
-       0,   -6,    0,    0,    0,    0,    0,   -1,    0,    0,   -6,    0,   -2,    0,   -3,    0,    0,   -2,    0,    0,   -2,    0,    0,    0,    0,    0,
-       0,    0,    0,  -12,    0,  -13,    0,    0,   -4,    0,   -5,   -1,    0,   -9,  -11,  -11,    0,   -7,    0,    0,    0,   -5,    0,    0,    0,    0,
-       0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,  -11,   -7,   -8,
+static const uint16_t iosevkaetoile_8_regularKernRightCodepoints[] = {
+    0x05D0, 0x05D1, 0x05D2, 0x05D3, 0x05D4, 0x05D6, 0x05D7, 0x05D8, 0x05D9, 0x05DA, 0x05DB, 0x05DC,
+    0x05DD, 0x05DE, 0x05E1, 0x05E2, 0x05E3, 0x05E4, 0x05E5, 0x05E7, 0x05E8, 0x05E9, 0x05EA, 0xFB8E,
+    0xFBA6, 0xFBAA, 0xFE8D, 0xFEA3, 0xFEA9, 0xFEB1, 0xFEB3, 0xFEB9, 0xFEBB, 0xFEC1, 0xFEC3, 0xFECB,
+    0xFEDB, 0xFEDF, 0xFEE1, 0xFEE3, 0xFEE9, 0xFEEB,
+};
+
+static const uint8_t iosevkaetoile_8_regularKernRightClassIds[] = {
+      1,   2,   3,   4,   5,   6,   7,   8,   9,  10,  11,  12,  13,  14,  15,  16,
+     17,  18,  19,  20,  21,  22,  23,  24,  24,  24,  25,  24,  26,  26,  26,  26,
+     26,  26,  26,  25,  24,  25,  24,  24,  24,  24,
+};
+
+static const uint16_t iosevkaetoile_8_regularKernRowOffsets[] = {
+        0,     6,    11,    18,    29,    35,    36,    45,    56,    62,    72,    77,    80,    87,    89,    96,
+      103,   113,   120,   130,   133,
+};
+
+static const uint8_t iosevkaetoile_8_regularKernSparseCols[] = {
+      8,  10,  11,  17,  19,  21,   3,   9,  14,  17,  20,   1,   7,   8,  10,  11,
+     13,  17,   1,   4,   7,   9,  10,  12,  13,  14,  16,  17,  20,   1,   7,  12,
+     14,  17,  20,   1,   3,   7,   9,  10,  16,  17,  18,  19,  20,   1,   4,   6,
+      7,  10,  12,  13,  14,  17,  20,  22,   7,  10,  13,  14,  16,  17,   1,   2,
+      7,   9,  10,  14,  16,  17,  21,  22,  10,  12,  13,  14,  17,   7,   8,  10,
+      7,   9,  11,  14,  16,  17,  20,   7,  14,   9,  10,  11,  14,  16,  17,  21,
+      0,   1,   3,   8,  12,  14,  17,   1,   7,   9,  10,  13,  14,  16,  17,  20,
+     22,   1,   7,  10,  12,  14,  17,  20,   3,   5,   8,  10,  11,  13,  14,  15,
+     17,  21,  23,  24,  25,
+};
+
+static const int8_t iosevkaetoile_8_regularKernSparseValues[] = {
+      -5,   -2,   -2,   -5,   -3,   -5,   -3,   -5,   -9,   -9,   -7,    1,   -5,   -9,   -3,   -4,
+      -6,   -7,  -11,   -5,   -5,  -13,  -10,   -7,   -3,   -9,  -13,  -10,  -10,   -2,   -4,   -3,
+      -2,   -5,   -3,   -5,   -3,   -5,   -5,   -2,   -3,   -6,   -5,   -5,   -3,  -17,   -5,   -2,
+      -2,   -2,   -8,   -2,   -2,   -6,   -5,   -5,   -5,   -3,   -4,   -4,   -7,   -7,  -11,   -1,
+      -5,   -8,   -7,   -5,  -10,   -4,    5,   -2,   -5,   -3,   -5,   -6,   -7,   -4,   -4,   -7,
+      -1,   -8,   -1,   -1,   -8,   -3,   -3,   -2,   -7,   -2,   -5,   -2,   -2,   -7,   -1,   -2,
+      -3,   -7,   -5,   -5,   -7,   -9,   -7,  -11,   -5,   -4,   -5,   -2,   -3,   -8,   -3,   -5,
+      -6,   -6,   -1,   -6,   -2,   -3,   -2,   -2,  -12,  -13,   -4,   -5,   -1,   -9,  -11,  -11,
+      -7,   -5,  -11,   -7,   -8,
 };
 
 static const EpdFontData iosevkaetoile_8_regular = {
@@ -3352,9 +3310,16 @@ static const EpdFontData iosevkaetoile_8_regular = {
     nullptr,
     0,
     nullptr,
-    iosevkaetoile_8_regularKernLeftClasses,
-    iosevkaetoile_8_regularKernRightClasses,
-    iosevkaetoile_8_regularKernMatrix,
+    nullptr,  // kernLeftClasses: built-in fonts use the split arrays below
+    nullptr,  // kernRightClasses
+    iosevkaetoile_8_regularKernLeftCodepoints,
+    iosevkaetoile_8_regularKernLeftClassIds,
+    iosevkaetoile_8_regularKernRightCodepoints,
+    iosevkaetoile_8_regularKernRightClassIds,
+    nullptr,  // kernMatrix: built-in fonts use the sparse form below
+    iosevkaetoile_8_regularKernRowOffsets,
+    iosevkaetoile_8_regularKernSparseCols,
+    iosevkaetoile_8_regularKernSparseValues,
     23,
     42,
     20,

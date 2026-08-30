@@ -232,11 +232,14 @@ const LibraryActivity::RowInfo* LibraryActivity::rowInfoAt(const int index) cons
 }
 
 int LibraryActivity::rowsPerPage() const {
-  // Same call RecentBooksActivity makes (header, no tab bar, button hints, subtitle).
-  // It reserves exactly the band render() hands to drawList(), so this matches the
-  // page size drawList() derives internally -- the two must agree or the page-jump
-  // navigation would scroll by a different amount than the list paints.
-  return UITheme::getInstance().getNumberOfItemsPerPage(renderer, true, false, true, true);
+  // Same content band render() hands to drawList() (header, button hints, no tab bar),
+  // fed through the theme's with-subtitle row step -- the two must agree or the
+  // page-jump navigation would scroll by a different amount than the list paints.
+  const auto& metrics = UITheme::getInstance().getMetrics();
+  const int contentTop = metrics.topPadding + metrics.headerHeight + metrics.verticalSpacing;
+  const int contentHeight =
+      renderer.getScreenHeight() - contentTop - metrics.buttonHintsHeight - metrics.verticalSpacing;
+  return GUI.getListPageItems(contentHeight, true);
 }
 
 void LibraryActivity::openSelectedBook() {
@@ -277,17 +280,27 @@ void LibraryActivity::loop() {
     return;
   }
 
-  // Shared list touch handling (same call RecentBooksActivity makes): it derives the
-  // row band from the theme's with-subtitle row height, so it stays in step with what
-  // drawList() paints.
+  // Shared list touch handling: derives the row band from the theme's with-subtitle
+  // row height, so it stays in step with what drawList() paints. Only the current
+  // page's rows are on screen, so the hit-test is bounded to that page and the
+  // touched row is offset back to an absolute index (matches render()'s pageStart math).
   const auto& metrics = UITheme::getInstance().getMetrics();
   const int contentTop = metrics.topPadding + metrics.headerHeight + metrics.verticalSpacing;
-  const int contentHeight =
-      renderer.getScreenHeight() - contentTop - metrics.buttonHintsHeight - metrics.verticalSpacing;
+  const int rowStep = GUI.getListRowStep(true);
+  const int pageStart = selectorIndex / pageItems * pageItems;
+  const int visibleRows = std::min(pageItems, listSize - pageStart);
 
-  const auto listTouch = handleListTouch(selectorIndex, listSize, contentTop, contentHeight, true);
-  if (listTouch != ListTouchResult::None) {
-    if (listTouch == ListTouchResult::Activated) {
+  int touchedRow = -1;
+  const auto listTouch = mappedInput.rowTouch(touchedRow, contentTop, rowStep, visibleRows);
+  if (listTouch != MappedInputManager::RowTouch::None) {
+    const int touchedIndex = pageStart + touchedRow;
+    if (listTouch == MappedInputManager::RowTouch::Down) {
+      if (selectorIndex != touchedIndex) {
+        selectorIndex = touchedIndex;
+        requestUpdate();
+      }
+    } else {
+      selectorIndex = touchedIndex;
       openSelectedBook();
     }
     return;
