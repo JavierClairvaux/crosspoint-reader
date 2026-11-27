@@ -48,6 +48,10 @@ class Activity {
   virtual bool handleForcedRefresh() { return false; }
   virtual bool isHomeActivity() const { return false; }
   virtual bool handleHomeGesture() { return false; }
+  // True when this activity implements its own long-press-Back behavior (e.g. FileBrowserActivity's
+  // jump-to-root). The global long-press-Back-to-Home shortcut in main.cpp skips activities that
+  // return true here, so it never fights with an activity-specific meaning for the same gesture.
+  virtual bool ownsLongPressBack() const { return false; }
   virtual ScreenshotInfo getScreenshotInfo() const { return {}; }
 
   // Start a new activity without destroying the current one

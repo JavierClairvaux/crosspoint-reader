@@ -119,6 +119,11 @@ constexpr uint32_t SILENT_REBOOT_MAGIC = 0xC1EAB007;
 constexpr uint32_t SILENT_REBOOT_TARGET_HOME = 0;
 constexpr uint32_t SILENT_REBOOT_TARGET_READER = 1;
 
+// Long-press Back jumps straight to Home from any screen that doesn't already own the
+// gesture itself (see Activity::ownsLongPressBack). Matches the hold duration readers and
+// FileBrowserActivity already use for their own long-press-Back behavior.
+constexpr unsigned long LONG_PRESS_BACK_HOME_MS = 1000;
+
 // How the device is coming back to life, resolved once at boot. Both resume
 // flows suppress the splash and leave the panel holding its pre-boot frame; a
 // plain boot shows the splash. See setup() for the resolution.
@@ -539,6 +544,21 @@ void loop() {
     enterDeepSleep();
     // This should never be hit as `enterDeepSleep` calls esp_deep_sleep_start
     return;
+  }
+
+  // Long-press Back (outside the reader and any activity that owns the gesture itself) jumps
+  // straight to Home, so deep Settings/OPDS navigation doesn't need repeated short Back presses.
+  // Edge-triggered on the static latch so it fires once per hold, not every loop iteration.
+  static bool longPressBackHomeTriggered = false;
+  if (mappedInputManager.isPressed(MappedInputManager::Button::Back)) {
+    if (!longPressBackHomeTriggered && mappedInputManager.getHeldTime() >= LONG_PRESS_BACK_HOME_MS &&
+        !activityManager.isReaderActivity() && !activityManager.isHomeActivity() && !activityManager.ownsLongPressBack()) {
+      longPressBackHomeTriggered = true;
+      activityManager.goHome();
+      return;
+    }
+  } else {
+    longPressBackHomeTriggered = false;
   }
 
   // Refresh screen when power button is short-pressed with FORCE_REFRESH setting.
